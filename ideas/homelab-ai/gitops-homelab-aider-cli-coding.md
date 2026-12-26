@@ -68,6 +68,7 @@ make set-ai-key KEY=<master-key>  # from dotfiles — sets OPENAI_API_KEY in she
 ```
 
 Inside aider:
+
 ```
 /model local-llama     # switch to llama3.2:3b via Ollama
 /model local-phi       # switch to phi3.5 via Ollama

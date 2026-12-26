@@ -44,6 +44,7 @@ kubectl run -it --rm debug --image=curlimages/curl --restart=Never -- \
 ```
 
 In Open WebUI → Admin Panel → Settings → Connections → add OpenAI entry:
+
 - URL: `http://litellm.litellm.svc.cluster.local:4000/v1`
 - Key: master key from above
 

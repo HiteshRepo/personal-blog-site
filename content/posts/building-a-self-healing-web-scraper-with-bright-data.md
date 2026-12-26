@@ -31,6 +31,7 @@ The pipeline has two flows: a normal scrape path and a self-heal path that kicks
 ![Architecture](/images/screener-selfheal/architecture.png)
 
 **Normal flow:**
+
 1. Trigger a Bright Data Scraper Studio collector run via `POST /dca/trigger`
 2. Poll `GET /dca/dataset` until the dataset is ready
 3. Download results — write `latest.json`, rotate previous snapshot to `previous.json`
@@ -38,6 +39,7 @@ The pipeline has two flows: a normal scrape path and a self-heal path that kicks
 5. GitHub Actions auto-commits `latest.json` and a dated changes report to `main` — git history becomes a timestamped audit log
 
 **Self-heal flow (when `record_count = 0`):**
+
 1. Fetch the live page HTML via Bright Data's Crawl API (`POST /datasets/v3/scrape`)
 2. Parse the HTML with BeautifulSoup — dynamically discover the table class, tbody class, and column headers
 3. Build a natural-language fix prompt from what's actually there — no hardcoded layout lookup
@@ -99,6 +101,7 @@ And here's a run where it detected 0 records, ran the full self-heal loop, and r
 ![GitHub Actions Self-Heal Run](/images/screener-selfheal/github-actions-selfheal-run.png)
 
 Key lines in the logs:
+
 - `Initial health: status=BROKEN reason=No records returned`
 - `Fallback: generated targeted prompt from HTML structure — row_selector='.mirror-rows tr'`
 - `Refactor job approved and saved`

@@ -77,6 +77,7 @@ async registerSnapshot() {
 ```
 
 **Fix:** Create the API key with **Restricted** permissions and enable both:
+
 - Sandboxes: Read + Write
 - Snapshots: Read + Write
 
@@ -105,6 +106,7 @@ curl -X POST http://localhost:8790/api/v1/settings/model-providers \
 ```
 
 Two things that aren't obvious:
+
 - The `models` array is required — you must explicitly list which models to expose
 - `properties` must be an object (even if empty) — `undefined` fails validation
 
